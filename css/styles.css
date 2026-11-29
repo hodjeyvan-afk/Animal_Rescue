@@ -189,3 +189,41 @@ footer a {
         flex: 1 1 100%;
     }
 }
+/* ==========================
+   Touchstone 4 Validation
+========================== */
+
+.error-message {
+    color: red;
+    font-size: 0.9rem;
+    display: block;
+    margin-top: 5px;
+}
+
+.input-error {
+    border: 2px solid red;
+}
+
+#saved-message {
+    color: green;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+#volunteer-interest,
+#save-interest {
+    margin-top: 10px;
+}
+
+#save-interest {
+    background-color: #2ec9a3;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#save-interest:hover {
+    background-color: #1f4e5f;
+}

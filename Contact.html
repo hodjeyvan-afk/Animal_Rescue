@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
+
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
@@ -37,6 +38,54 @@
 
 <main>
 
+    <!-- Interactive Feature -->
+
+    <section>
+
+        <h2>Volunteer Interest Tracker</h2>
+
+        <p>
+            Select the volunteer opportunity that interests you most.
+        </p>
+
+        <label for="volunteer-interest">
+            Preferred Volunteer Area
+        </label>
+
+        <select id="volunteer-interest">
+
+            <option value="">
+                Select an option
+            </option>
+
+            <option value="Animal Care">
+                Animal Care
+            </option>
+
+            <option value="Community Outreach">
+                Community Outreach
+            </option>
+
+            <option value="Transportation">
+                Transportation
+            </option>
+
+        </select>
+
+        <button
+            type="button"
+            id="save-interest">
+
+            Save Preference
+
+        </button>
+
+        <p id="saved-message"></p>
+
+    </section>
+
+    <!-- Contact Form -->
+
     <section>
 
         <h2>Volunteer or Foster Interest Form</h2>
@@ -46,30 +95,49 @@
             foster an animal, or receive information about adoption opportunities.
         </p>
 
-        <form action="#" method="post">
+        <form id="interest-form" action="#" method="post">
 
             <fieldset>
 
                 <legend>Interest Inquiry Form</legend>
 
                 <p>
-                    <label for="name">Full Name</label><br>
+
+                    <label for="name">
+                        Full Name
+                    </label><br>
+
                     <input type="text"
                            id="name"
                            name="name"
                            required>
+
+                    <span id="name-error"
+                          class="error-message"></span>
+
                 </p>
 
                 <p>
-                    <label for="email">Email Address</label><br>
+
+                    <label for="email">
+                        Email Address
+                    </label><br>
+
                     <input type="email"
                            id="email"
                            name="email"
                            required>
+
+                    <span id="email-error"
+                          class="error-message"></span>
+
                 </p>
 
                 <p>
-                    <label for="interest">Interest Type</label><br>
+
+                    <label for="interest">
+                        Interest Type
+                    </label><br>
 
                     <select id="interest"
                             name="interest"
@@ -92,9 +160,11 @@
                         </option>
 
                     </select>
+
                 </p>
 
                 <p>
+
                     <label for="availability">
                         Availability
                     </label><br>
@@ -104,9 +174,11 @@
                            name="availability"
                            placeholder="Weekends, evenings, etc."
                            required>
+
                 </p>
 
                 <p>
+
                     <label for="experience">
                         Experience With Pets
                     </label><br>
@@ -115,9 +187,11 @@
                               name="experience"
                               rows="4"
                               cols="40"></textarea>
+
                 </p>
 
                 <p>
+
                     <label for="message">
                         Short Message
                     </label><br>
@@ -127,11 +201,17 @@
                               rows="5"
                               cols="40"
                               required></textarea>
+
+                    <span id="message-error"
+                          class="error-message"></span>
+
                 </p>
 
                 <p>
+
                     <input type="submit"
                            value="Submit Inquiry">
+
                 </p>
 
             </fieldset>
@@ -171,8 +251,8 @@
         <h2>Office Hours</h2>
 
         <ul>
-            <li>Monday-Friday: 9:00 AM-5:00 PM</li>
-            <li>Saturday: 10:00 AM-2:00 PM</li>
+            <li>Monday–Friday: 9:00 AM–5:00 PM</li>
+            <li>Saturday: 10:00 AM–2:00 PM</li>
             <li>Sunday: Closed</li>
         </ul>
 
@@ -189,11 +269,14 @@
     </p>
 
     <p>
-        <a href="about.html">Learn More About Us</a>
+        <a href="about.html">
+            Learn More About Us
+        </a>
     </p>
 
 </footer>
 
-</body>
+<script src="js/script.js"></script>
 
+</body>
 </html>
