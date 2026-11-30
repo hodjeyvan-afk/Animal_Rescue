@@ -227,3 +227,70 @@ footer a {
 #save-interest:hover {
     background-color: #1f4e5f;
 }
+/* ==========================
+   Touchstone 4 Improvements
+========================== */
+
+/* Uniform image sizing */
+
+img {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    border-radius: 8px;
+}
+
+/* Validation messages */
+
+.error-message {
+    color: #cc0000;
+    font-size: 0.9rem;
+    font-weight: bold;
+    display: block;
+    margin-top: 5px;
+}
+
+/* Invalid fields */
+
+.input-error {
+    border: 2px solid red;
+}
+
+/* Optional valid state */
+
+.input-valid {
+    border: 2px solid green;
+}
+
+/* Feedback messages */
+
+#saved-message,
+#form-success {
+    color: green;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* Volunteer Interest Tracker */
+
+#volunteer-interest {
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+#save-interest {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+#save-interest:hover,
+#save-interest:focus {
+    background-color: var(--secondary);
+}
