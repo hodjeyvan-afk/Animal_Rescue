@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Contact Twin Cities Animal Rescue to volunteer, foster, or request adoption information.">
+
+    <title>Contact Twin Cities Animal Rescue</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+<header>
+
+    <img src="images/rescue-logo_c.png"
+         alt="Twin Cities Animal Rescue logo"
+         width="200">
+
+    <h1>Contact Twin Cities Animal Rescue</h1>
+
+    <nav aria-label="Primary Navigation">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+    </nav>
+
+</header>
+
+<main>
+
+    <!-- Interactive Feature -->
+
+    <section>
+
+        <h2>Volunteer Interest Tracker</h2>
+
+        <p>
+            Select the volunteer opportunity that interests you most and save your preference for future visits.
+        </p>
+
+        <label for="volunteer-interest">
+            Preferred Volunteer Area
+        </label>
+
+        <select id="volunteer-interest">
+
+            <option value="">
+                Select an option
+            </option>
+
+            <option value="Animal Care">
+                Animal Care
+            </option>
+
+            <option value="Community Outreach">
+                Community Outreach
+            </option>
+
+            <option value="Transportation">
+                Transportation
+            </option>
+
+        </select>
+
+        <button
+            type="button"
+            id="save-interest">
+
+            Save Preference
+
+        </button>
+
+        <p id="saved-message"></p>
+
+    </section>
+
+    <!-- Contact Form -->
+
+    <section>
+
+        <h2>Volunteer or Foster Interest Form</h2>
+
+        <p>
+            Complete the form below if you would like to volunteer,
+            foster an animal, or receive information about adoption opportunities.
+        </p>
+
+        <form id="interest-form" action="#" method="post">
+
+            <fieldset>
+
+                <legend>Interest Inquiry Form</legend>
+
+                <!-- Name -->
+
+                <p>
+
+                    <label for="name">
+                        Full Name
+                    </label><br>
+
+                    <input type="text"
+                           id="name"
+                           name="name"
+                           required>
+
+                    <span id="name-error"
+                          class="error-message"></span>
+
+                </p>
+
+                <!-- Email -->
+
+                <p>
+
+                    <label for="email">
+                        Email Address
+                    </label><br>
+
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           required>
+
+                    <span id="email-error"
+                          class="error-message"></span>
+
+                </p>
+
+                <!-- Interest Type -->
+
+                <p>
+
+                    <label for="interest">
+                        Interest Type
+                    </label><br>
+
+                    <select id="interest"
+                            name="interest"
+                            required>
+
+                        <option value="">
+                            Select an option
+                        </option>
+
+                        <option value="volunteer">
+                            Volunteer
+                        </option>
+
+                        <option value="foster">
+                            Foster
+                        </option>
+
+                        <option value="adoption">
+                            Adoption Information
+                        </option>
+
+                    </select>
+
+                    <span id="interest-error"
+                          class="error-message"></span>
+
+                </p>
+
+                <!-- Availability -->
+
+                <p>
+
+                    <label for="availability">
+                        Availability
+                    </label><br>
+
+                    <input type="text"
+                           id="availability"
+                           name="availability"
+                           placeholder="Weekends, evenings, etc."
+                           required>
+
+                    <span id="availability-error"
+                          class="error-message"></span>
+
+                </p>
+
+                <!-- Experience -->
+
+                <p>
+
+                    <label for="experience">
+                        Experience With Pets
+                    </label><br>
+
+                    <textarea id="experience"
+                              name="experience"
+                              rows="4"
+                              cols="40"></textarea>
+
+                </p>
+
+                <!-- Message -->
+
+                <p>
+
+                    <label for="message">
+                        Short Message
+                    </label><br>
+
+                    <textarea id="message"
+                              name="message"
+                              rows="5"
+                              cols="40"
+                              required></textarea>
+
+                    <span id="message-error"
+                          class="error-message"></span>
+
+                </p>
+
+                <!-- Submit -->
+
+                <p>
+
+                    <input type="submit"
+                           value="Submit Inquiry">
+
+                </p>
+
+                <!-- Success Message -->
+
+                <p id="form-success"></p>
+
+            </fieldset>
+
+        </form>
+
+    </section>
+
+    <section>
+
+        <h2>Our Volunteers Make a Difference</h2>
+
+        <img src="images/rescue-volunteer_c.png"
+             alt="Volunteer spending time with a rescue dog">
+
+        <p>
+            Volunteers help animals receive care, attention,
+            and socialization while they wait for loving homes.
+        </p>
+
+    </section>
+
+    <section>
+
+        <h2>Service Area</h2>
+
+        <p>
+            Twin Cities Animal Rescue proudly serves the
+            Minneapolis-Saint Paul metropolitan area and
+            surrounding communities.
+        </p>
+
+    </section>
+
+    <section>
+
+        <h2>Office Hours</h2>
+
+        <ul>
+            <li>Monday-Friday: 9:00 AM-5:00 PM</li>
+            <li>Saturday: 10:00 AM-2:00 PM</li>
+            <li>Sunday: Closed</li>
+        </ul>
+
+    </section>
+
+</main>
+
+<footer>
+
+    <p>&copy; 2025 Twin Cities Animal Rescue</p>
+
+    <p>
+        Helping animals find safe and loving homes throughout the Twin Cities.
+    </p>
+
+    <p>
+        <a href="about.html">
+            Learn More About Us
+        </a>
+    </p>
+
+</footer>
+
+<script src="js/script.js"></script>
+
+</body>
+</html>
