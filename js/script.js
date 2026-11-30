@@ -1,6 +1,6 @@
-// --------------------------------
+// ======================================
 // Volunteer Interest Tracker
-// --------------------------------
+// ======================================
 
 const interestSelect =
     document.getElementById(
@@ -17,120 +17,216 @@ const savedMessage =
         "saved-message"
     );
 
-function savePreference() {
-
-    const selectedValue =
-        interestSelect.value;
-
-    if (selectedValue !== "") {
-
-        localStorage.setItem(
-            "volunteerPreference",
-            selectedValue
-        );
-
-        savedMessage.textContent =
-            "Preference saved successfully.";
-    }
-}
-
-function loadPreference() {
-
-    const savedPreference =
-        localStorage.getItem(
-            "volunteerPreference"
-        );
-
-    if (savedPreference) {
-
-        interestSelect.value =
-            savedPreference;
-
-        savedMessage.textContent =
-            "Current preference: " +
-            savedPreference;
-    }
-}
-
-saveButton.addEventListener(
-    "click",
-    savePreference
-);
-
-loadPreference();
-
-
-// --------------------------------
-// Form Validation
-// --------------------------------
-
 const form =
-    document.querySelector("form");
+    document.getElementById(
+        "interest-form"
+    );
 
 const nameInput =
-    document.getElementById("name");
+    document.getElementById(
+        "name"
+    );
 
 const emailInput =
-    document.getElementById("email");
+    document.getElementById(
+        "email"
+    );
 
 const messageInput =
-    document.getElementById("message");
+    document.getElementById(
+        "message"
+    );
+
+
+// ======================================
+// Storage Functions
+// ======================================
+
+function saveUserData() {
+
+    const userData = {
+
+        name:
+            nameInput.value,
+
+        preference:
+            interestSelect.value
+
+    };
+
+    localStorage.setItem(
+        "userData",
+        JSON.stringify(userData)
+    );
+
+    savedMessage.textContent =
+        "Preference saved successfully.";
+}
+
+function loadUserData() {
+
+    const storedData =
+        localStorage.getItem(
+            "userData"
+        );
+
+    if (storedData) {
+
+        const userData =
+            JSON.parse(
+                storedData
+            );
+
+        nameInput.value =
+            userData.name || "";
+
+        interestSelect.value =
+            userData.preference || "";
+
+        if (
+            userData.preference
+        )
+        {
+            savedMessage.textContent =
+                "Current preference: " +
+                userData.preference;
+        }
+    }
+}
+
+
+// ======================================
+// Error Functions
+// ======================================
 
 function showError(
     inputElement,
     message
 )
 {
-    let error =
-        inputElement.nextElementSibling;
+    const errorElement =
+        document.getElementById(
+            inputElement.id +
+            "-error"
+        );
 
-    if (
-        !error ||
-        !error.classList.contains(
-            "error-message"
-        )
-    ) {
+    if (errorElement) {
 
-        error =
-            document.createElement(
-                "p"
-            );
-
-        error.className =
-            "error-message";
-
-        inputElement.after(error);
+        errorElement.textContent =
+            message;
     }
-
-    error.textContent =
-        message;
 
     inputElement.classList.add(
         "input-error"
     );
 }
 
-function clearErrors() {
-
-    document
-        .querySelectorAll(
-            ".error-message"
-        )
-        .forEach(
-            error => error.remove()
+function clearFieldError(
+    inputElement
+)
+{
+    const errorElement =
+        document.getElementById(
+            inputElement.id +
+            "-error"
         );
 
-    document
-        .querySelectorAll(
-            ".input-error"
-        )
-        .forEach(
-            field =>
-            field.classList.remove(
-                "input-error"
-            )
-        );
+    if (errorElement) {
+
+        errorElement.textContent =
+            "";
+    }
+
+    inputElement.classList.remove(
+        "input-error"
+    );
 }
+
+function clearAllErrors() {
+
+    clearFieldError(
+        nameInput
+    );
+
+    clearFieldError(
+        emailInput
+    );
+
+    clearFieldError(
+        messageInput
+    );
+}
+
+
+// ======================================
+// Real-Time Validation
+// ======================================
+
+nameInput.addEventListener(
+    "input",
+    function() {
+
+        if (
+            nameInput.value.trim() !== ""
+        )
+        {
+            clearFieldError(
+                nameInput
+            );
+        }
+    }
+);
+
+emailInput.addEventListener(
+    "input",
+    function() {
+
+        const emailPattern =
+            /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (
+            emailPattern.test(
+                emailInput.value
+            )
+        )
+        {
+            clearFieldError(
+                emailInput
+            );
+        }
+    }
+);
+
+messageInput.addEventListener(
+    "input",
+    function() {
+
+        if (
+            messageInput.value.trim()
+                .length >= 10
+        )
+        {
+            clearFieldError(
+                messageInput
+            );
+        }
+    }
+);
+
+
+// ======================================
+// Save Preference Button
+// ======================================
+
+saveButton.addEventListener(
+    "click",
+    saveUserData
+);
+
+
+// ======================================
+// Form Validation
+// ======================================
 
 form.addEventListener(
     "submit",
@@ -138,9 +234,11 @@ form.addEventListener(
 
         event.preventDefault();
 
-        clearErrors();
+        clearAllErrors();
 
         let isValid = true;
+
+        // Name validation
 
         if (
             nameInput.value.trim() === ""
@@ -148,26 +246,36 @@ form.addEventListener(
         {
             showError(
                 nameInput,
-                "Name is required."
+                "Full name is required."
             );
 
             isValid = false;
         }
 
+        // Email validation
+
+        const emailPattern =
+            /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
         if (
-            !emailInput.value.includes("@")
+            !emailPattern.test(
+                emailInput.value
+            )
         )
         {
             showError(
                 emailInput,
-                "Enter a valid email address."
+                "Please enter a valid email address."
             );
 
             isValid = false;
         }
 
+        // Message validation
+
         if (
-            messageInput.value.trim().length < 10
+            messageInput.value.trim()
+                .length < 10
         )
         {
             showError(
@@ -178,48 +286,23 @@ form.addEventListener(
             isValid = false;
         }
 
-        if (isValid) {
+        if (!isValid) {
 
-            alert(
-                "Form submitted successfully."
-            );
-
-            localStorage.removeItem(
-                "formName"
-            );
-
+            return;
         }
+
+        saveUserData();
+
+        alert(
+            "Form submitted successfully."
+        );
+
     }
 );
 
 
-// --------------------------------
-// Form autosave
-// --------------------------------
+// ======================================
+// Initial Load
+// ======================================
 
-nameInput.addEventListener(
-    "input",
-    function() {
-
-        localStorage.setItem(
-            "savedName",
-            nameInput.value
-        );
-    }
-);
-
-function loadSavedName() {
-
-    const savedName =
-        localStorage.getItem(
-            "savedName"
-        );
-
-    if (savedName) {
-
-        nameInput.value =
-            savedName;
-    }
-}
-
-loadSavedName();
+loadUserData();
